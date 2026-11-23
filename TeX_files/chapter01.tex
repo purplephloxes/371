@@ -52,7 +52,7 @@ We must begin our foray into linear algebra with some basics. After all, it's al
    \]
    Thus demonstrating the existence of multiplicative inverses on \complex.
 \end{proposition}
-Now, it is worth noting that because $(a+bi)(a-bi)$ give such a result, we give $a-bi$ a special name because it is of great utility.
+Now, it is worth noting that because $(a+bi)(a-bi)$ gives such a result, we give $a-bi$ a special name because it is of great utility.
 \begin{definition}[Complex Conjugation]
    Let $z\in\complex$ such that $z=a+bi$. $\overline{z}=a-bi$ is the complex conjugate of $z$.
 \end{definition}
@@ -106,7 +106,7 @@ But, do be warned, conjugates are used for far more than just this as they are a
       \spalignmat{a_1;\vdots;a_n}=(\finseq{a})
    \]
 \end{remark}
-Examples of other vector spaces include,
+\noindent Examples of other vector spaces include,
 \begin{enumerate}
 \item $\complex^\infty(\real)=\{f(x):\real\to\real,\ f\textrm{ is analytic}\}$ where addition is function addition and scalar multiplication is the post-multiply function by $\alpha\in\real$
 \item \complex as a \real-vector space with addition and scalar multiplication being complex addition and restricted complex multiplication respectively.
@@ -147,7 +147,7 @@ Examples of other vector spaces include,
            \implies 0&= 0v+0=0v
          \end{aligned}
       \]
-      It is trivial to further show $\alpha0=0$.
+      It is trivial to further show $\alpha0=0$ through similar manipulation.
    \end{enumerate}
 \end{proof}
 \section{Subspaces}
@@ -158,10 +158,103 @@ Examples of other vector spaces include,
    \item $\forall\ u_1,u_2\in\subsp,\ u_1+u_2\in\subsp$
    \item $\forall\alpha\in\field,\ \forall u\in\subsp,\ \alpha u\in\subsp$
    \end{enumerate}
+   Thus a condensed definition of a subspace \subsp is \subsp is a vector space and $\subsp\subseteq\vecsp$.
 \end{definition}
-\begin{corollary}[Trivial Subspaces of \vecsp]
-   It is trivial to show that $\{0\}\subseteq\vecsp$ and $\vecsp\subseteq\vecsp$ are subspaces of \vecsp.
-\end{corollary}
+\begin{example}[Trivial Subspaces]
+   Given a vector space \vecsp, the trivial subspaces are $\{0\}$ and \vecsp itself. Indeed, $\{0\}$ is trivially closed under addition and scalar multiplication. As for $\vecsp\subseteq\vecsp$, it requires no elaboration.
+\end{example}
+\begin{example}[Non-Trivial Subspace]
+   Let $\vecsp=\real^3$. We define $\subsp\subseteq\vecsp$ as,
+   \[
+      \subsp=\left\{\spalignmat{a;b;c}:a+b+c=0\right\}
+   \]
+   We can demonstrate that \subsp is a subspace by showing that given $x,y\in\subsp,\ \alpha\in\field$, that $\alpha x + y\in\subsp$. It is not necessary to show $0\in\subsp$ as it is trivial.
+   \begin{proof}
+      We can define $x,y\in\subsp$ such that,
+      \[
+         x=\spalignmat{x_1;x_2;x_3},\ y=\spalignmat{y_1;y_2;y_3}
+      \]
+      Where, by hypothesis,
+      \[
+         x_1+x_2+x_3=y_1+y_2+y_3=0
+      \]
+      Thus,
+      \[
+         \alpha x+y=\spalignmat{\alpha x_1+y_1;\alpha x_2+y_2;\alpha x_3+y_3}
+      \]
+      When verifying if $\alpha x+y\in\subsp$, the sums can be rearranged as
+      \begin{gather*}
+         (\alpha x_1+y_1)+(\alpha x_2+y_2)+(\alpha x_3+y_3)\\
+         =\ \alpha(x_1+x_2+x_3)+(y_1+y_2+y_3) \\
+         =\ \alpha(0)+0=0
+      \end{gather*}
+      Thus showing that $\alpha x+y\in\subsp$ and that $\subsp\subseteq\vecsp$ is a subspace.
+   \end{proof}
+\end{example}
+\subsection{Subspace Addition}
+\begin{definition}[Subspace Addition]
+   Let \vecsp be an \field-vector space and $\finseq{\vecsp}[m]$ be subspaces of \vecsp. We define the sum,
+   \begin{equation}
+      \label{eq:subspace-addition}
+      \finseq{\vecsp}[m][1][+]=\{\finseq{v}[m][1][+]:v_i\in\vecsp_i\}
+   \end{equation}
+\end{definition}
+\begin{proposition}[Sum of Subspaces is a Subspace]
+   Let \vecsp be an \field-vector space with $\finseq{\vecsp}[m]$ subspaces of \vecsp. Then,
+   \[
+      \finseq{\vecsp}[m][1][+]\text{ is a subspace of }\vecsp 
+   \]
+\end{proposition}
+\begin{proof}
+   There are two parts to this proof. The first is showing that $0\in\finseq{\vecsp}[m][1][+]$. This is trivial by the fact that $\forall\ 1\leqslant i \leqslant m$, $0\in\vecsp_i$. Therefore,
+   \[
+      0=\underbrace{\finseq{0}[][][+]}_{m \text{ times}}\in\finseq{\vecsp}[m][1][+]
+   \]
+   The second part is showing closure under addition and scalar multiplication. If $\forall\ 1\leqslant i\leqslant m$, $v_i,w_i\in\finseq{\vecsp}[m][1][+]$ and $\alpha\in\field$ then $\alpha v+w$ can be arranged as,
+   \[
+      \alpha(\finseq{v}[m][1][+])+(\finseq{w}[m][1][+])=(\alpha v_1+w_1)+\cdots+(\alpha v_m+w_m)
+   \]
+   Because each $\alpha v_i+w_i\in\vecsp_i$ for all $1\leqslant i\leqslant m$, the sum is an element of $\finseq{\vecsp}[m][1][+]$.
+\end{proof}
+\begin{definition}[Direct Sums]
+   Let \vecsp be an \field-vector space and $\finseq{\vecsp}[m]$ be subspaces of \vecsp such that $v_i\in\vecsp_i$ for all $1\leqslant i\leqslant m$. If the only solution to
+   \[
+      \finseq{v}[m][1][+]=0
+   \]
+   is $ \finseq{v}[m][1][=]=0$,
+   then $\finseq{\vecsp}[m][1][+]$ is a direct sum of $\finseq{\vecsp}[m]$ and can be notated as
+   \[
+      \finseq{\vecsp}[m][1][\dsum]
+   \]
+\end{definition}
+\begin{proposition}
+   Let $\finseq{\vecsp}[m]$ be subspaces of \vecsp, an \field-vector space. The following statements are equal,
+   \begin{enumerate}
+   \item $\finseq{\vecsp}[m][1][\dsum]$
+   \item If $(v_1,w_1),\cdots,(v_m,w_m)$ are pairs of vectors in $\finseq{\vecsp}[m]$ respectively, and
+      \[
+         \finseq{v}[m][1][+]=\finseq{w}[m][1][+]
+      \]
+      Then
+      \[
+         v_1=w_1,\cdots,v_m=w_m
+      \]
+   \end{enumerate}
+\end{proposition}
+\begin{proof}
+   Showing (2) implies (1) is trivial by
+   \begin{gather*}
+      \finseq{v}[m][1][+]=\finseq{0}[][][+]=0 \\
+      \implies v_1=0,\cdots,v_m=0
+   \end{gather*}
+   To show that (1) implies (2), we can chain some implications.
+   \begin{gather*}
+      \finseq{v}[m][1][+]=\finseq{w}[m][1][+] \\
+      \implies (v_1-w_1)+\cdots+(v_m-w_m)=0 \\
+      \implies v_1-w_1=0,\cdots,v_m-w_m=0 \\
+      \implies v_1=w_1,\cdots,v_,=w_m
+   \end{gather*}
+\end{proof}
 %%% Local Variables:
 %%% mode: LaTeX
 %%% TeX-master: "../main"
