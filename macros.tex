@@ -29,8 +29,8 @@
    \xspace
 }
 % sequences
-%% worth noting for finseq that the 3rd arg is the starting index
-\NewDocumentCommand{\finseq}{m O{n} O{1}}{#1_{#3},\ldots,#1_{#2}}
+%% worth noting for finseq that the 3rd arg is the starting index, 4th arg is the operator
+\NewDocumentCommand{\finseq}{m O{n} O{1} O{,}}{#1_{#3}#4\cdots#4#1_{#2}}
 % basic spaces
 \NewDocumentCommand{\vecsp}{O{V}}{%
    \ensuremath{\sym{vecsp}{#1}}%
@@ -46,4 +46,8 @@
   \IfValueT{#1}{_{#1}}%
   \IfValueT{#2}{(#2)}%
   }
+}
+% direct sum
+\newcommand{\dsum}{%
+   \sym{dsum}{\oplus}
 }
