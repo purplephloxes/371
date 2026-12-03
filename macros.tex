@@ -51,3 +51,13 @@
 \newcommand{\dsum}{%
    \sym{dsum}{\oplus}
 }
+
+% inner product
+\NewDocumentCommand{\ip}{D<>{\cdot,\cdot}}{%
+   \sym{ip}{%
+   \left\langle #1 \right\rangle
+   }
+}
+
+% dd for the upright d
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}

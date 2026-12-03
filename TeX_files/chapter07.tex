@@ -1,1 +1,34 @@
 \chapter{Inner Product Spaces \& Norms}
+\begin{definition}[Inner Products]
+   Let \vecsp be a vector space. An inner product on \vecsp is a function $\ip:\vecsp\times\vecsp\to\field$ such that $\forall\ \lambda\in\field,\ w,v_1,v_2\in\vecsp$,
+   \begin{enumerate}
+   \item $\ip$ is linear: $\ip<\lambda v_1+v_2,w>=\lambda\ip<v_1,w> + \ip<v_2,w>$
+   \item $\ip<v,v>\geqslant0$ with $\ip<v,v>=0\iff v=0$
+   \item $\ip<v,w>=\overline{\ip<w,v>}$
+   \end{enumerate}
+\end{definition}
+\begin{example}[]
+   \phantom{afadfasd}
+   \begin{enumerate}
+   \item Standard inner product on $\complex^n$ such that $\forall\ v,w\in\complex^n$, where $v=(\finseq{v})$ and $w=(\finseq{w})$,
+      \begin{equation}
+         \label{eq:complex-inner-product}
+         \ip<v,w>=v_1\overline{w}_1+\cdots+v_n\overline{w}_n
+      \end{equation}
+   \item Standard inner product on $\real^n$, also known as the dot product
+   \item $V=\mathcal{C}([0,1])=\{f:[0,1]\to\real,\ f \text{ continuous}\}$ such that
+      \[
+         \ip<f,g>=\int_0^1f(x)g(x)\dd x
+      \]
+   \item Let $\finseq{c}>0$. Define $\ip$ on $\complex^n$ by
+      \[
+         \ip<v,w>=c_1v_1\overline{w}_1+\cdots+c_nv_n\overline{w}_n
+      \]
+   \end{enumerate}
+\end{example}
+\section{Basic Inner Product Arithmetic \& Geometry}
+
+%%% Local Variables:
+%%% mode: LaTeX
+%%% TeX-master: "../main"
+%%% End:
