@@ -1,1 +1,59 @@
 \chapter{Linear Transformations}
+\begin{definition}[Linear Transformations]
+   Let \vecsp, \vecsp[W] be \field-vector spaces. Let $T:\vecsp\to\vecsp[W]$ be a function. $T$ is a linear transformation, also known as a linear map, if $\forall\ v_1,v_2\in\vecsp,\ \forall\ \alpha\in\field,$
+   \begin{equation}
+      \label{eq:linear-transformation-definition}
+      T(\alpha v_1+v_2)=\alpha T(v_1)+T(v_2)
+   \end{equation}
+\end{definition}
+\begin{remark}[Sets of Linear Transformations]
+   $\lmaps(\vecsp, \vecsp[W])$ denotes the set of linear transformation from \vecsp to \vecsp[W]. $\lmaps(\vecsp,\vecsp)$ is instead written as $\lmaps(\vecsp)$.
+\end{remark}
+\begin{proposition}[Zero to Zero]
+   Let $T:\vecsp\to\vecsp[W]$ be a linear transformation of \field-vector spaces. Let $0_{\vecsp},0_{\vecsp[W]}$ denote the zero vectors of \vecsp and \vecsp[W] respectively.
+   \[
+      T(0_{\vecsp})=0_{\vecsp[W]}
+   \]
+\end{proposition}
+\begin{proposition}[Images of Basis Vectors]
+   Let \vecsp be a finite dimensional vector sapce with basis $\{\finseq{v}\}$.
+   \begin{enumerate}
+   \item Equivalence of Transformations: If $T_1,T_2\in\lmaps(\vecsp,\vecsp[W])$ such that if $\forall\ 1\leqslant i\leqslant n$,
+      \[
+         T_1(v_i)=T_2(v_i)
+      \]
+      Then $T_1=T_2$.
+   \item If $\finseq{w}\in\vecsp[W]$, then $\exists\ T:\vecsp\to\vecsp[W]$ such that,
+      \[
+         T(v_i)=w_i\ \forall\ 1\leqslant i\leqslant n
+      \]
+   \end{enumerate}
+\end{proposition}
+\begin{definition}[Range and Null Spaces]
+   Let \vecsp,\vecsp[W] be vector spaces over \field and $T\in\lmaps(\vecsp,\vecsp[W])$.
+   \begin{gather}
+      \label{eq:range-def}
+      \Range(T)=\{T(v):v\in\vecsp\}\subseteq \\
+      \label{eq:null-def}
+      \Null(T)=\{v\in\vecsp:T(v)=0_{\vecsp[W]}\}
+   \end{gather}
+   It is worth noting that $\Range(T)\subseteq\vecsp[W]$ and $\Null(T)\subseteq\vecsp$.
+\end{definition}
+\begin{proposition}[Basic Properties]
+   \begin{enumerate}
+   \item $\Range(T)$ is a subspace of \vecsp[W]
+   \item $\Null(T)$ is a subsapce of \vecsp
+   \item $T$ is injective $\iff$ $\Null(T)=\{0\}$
+   \end{enumerate}
+\end{proposition}
+\begin{theorem}[Fundamental Theorem of Linear Transformations]
+   Let $T\in\lmaps{\vecsp,\vecsp[W]}$ where \vecsp and \vecsp[W] are finite dimensional vector spaces.
+   \begin{enumerate}
+   \item $\Range(T)$ is a finite dimensional subspace of $\vecsp[W]$
+      %rank nullity here pick up from ehre
+   \end{enumerate}
+\end{theorem}
+%%% Local Variables:
+%%% mode: LaTeX
+%%% TeX-master: "../main"
+%%% End:
